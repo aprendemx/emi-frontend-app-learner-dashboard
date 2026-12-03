@@ -3,12 +3,14 @@ import React, { useContext, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Container, Col } from '@openedx/paragon';
 import { AppContext } from '@edx/frontend-platform/react';
+import { useIntl } from '@edx/frontend-platform/i18n';
 
 import bannerClassroom from 'assets/banner_classroom.jpg';
 import avatarIcon from 'assets/avatar.svg';
 import EMIlogo from 'assets/EMI_logo.png';
-import DownloadsCarousel from './DownloadsCarousel';  
 import Certificates from './Certificates';
+import coursesPanelMessages from 'containers/CoursesPanel/messages';
+import messages from './messages';
 import './index.scss';
 
 export const columnConfig = {
@@ -18,11 +20,11 @@ export const columnConfig = {
 export const DashboardLayout = ({ children }) => {
   const { authenticatedUser } = useContext(AppContext) || {};
   const [activeTab, setActiveTab] = useState('my-courses');
+  const { formatMessage } = useIntl();
 
   const tabs = [
-    { id: 'my-courses', label: 'My Courses' },
-    { id: 'resource',   label: 'Resources' },
-    { id: 'certificates',label: 'Certificates' },
+    { id: 'my-courses', label: formatMessage(coursesPanelMessages.myCourses) },
+    { id: 'certificates', label: formatMessage(messages.tabCertificates) },
   ];
 
   return (
@@ -68,11 +70,6 @@ export const DashboardLayout = ({ children }) => {
           </Col>
         )}
 
-        {activeTab === 'downloads' && (
-          <Col {...columnConfig.courseList} className="course-list-column">
-            <DownloadsCarousel />
-          </Col>
-        )}
         {activeTab === 'certificates' && (
           <Col {...columnConfig.courseList} className="course-list-column">
             <Certificates />
