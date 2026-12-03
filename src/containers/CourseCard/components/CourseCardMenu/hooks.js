@@ -41,7 +41,7 @@ export const useOptionVisibility = (cardId) => {
   const { twitter, facebook } = reduxHooks.useCardSocialSettingsData(cardId);
   const { isEarned } = reduxHooks.useCardCertificateData(cardId);
 
-  const shouldShowUnenrollItem = false; // EMI: sin baja de cursos desde el panel
+  const shouldShowUnenrollItem = isEnrolled && !isEarned;
   const shouldShowDropdown = (
     shouldShowUnenrollItem
     || isEmailEnabled
